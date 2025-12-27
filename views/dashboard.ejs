@@ -1,0 +1,319 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar', { page: "dashboard", currentUser: currentUser }) %>
+
+<!-- Add Task Modal -->
+<input type="checkbox" id="add-task-modal" class="modal-toggle" />
+<div class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Add New Task</h2>
+      <label for="add-task-modal" class="close-btn">&times;</label>
+    </div>
+
+    <form class="task-form" id="taskForm" onsubmit="handleAddTask(event)">
+      <div class="form-group">
+        <label>Task Name</label>
+        <input type="text" id="taskName" placeholder="Enter task name" required />
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="taskSubject" required>
+          <option value="">Select Subject</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" id="taskDate" required />
+      </div>
+
+      <div class="form-group">
+        <label>Priority</label>
+        <select id="taskPriority" required>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-primary">Add Task</button>
+    </form>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="main-content">
+<section class="section active">
+
+<div class="section-header">
+  <h2>Dashboard</h2>
+</div>
+
+<!-- Stats -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon"><i class="ph ph-clock"></i></div>
+    <div class="stat-content">
+      <h3 id="pendingCount">0</h3>
+      <p>Pending Tasks</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon"><i class="ph ph-check-circle"></i></div>
+    <div class="stat-content">
+      <h3 id="completedCount">0</h3>
+      <p>Completed Today</p>
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-icon"><i class="ph ph-trend-up"></i></div>
+    <div class="stat-content">
+      <h3 id="progressPercent">0%</h3>
+      <p>Weekly Progress</p>
+    </div>
+  </div>
+</div>
+
+<!-- Weekly Progress -->
+<div class="progress-section">
+  <div class="card progress-card">
+    <h3>Weekly Progress</h3>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <span class="progress-text">No tasks added yet</span>
+    </div>
+
+    <div class="priority-progress">
+      <div class="priority-row">
+  <span class="priority-label high">High</span>
+  <div class="mini-bar"><div id="highBar"></div></div>
+</div>
+
+<div class="priority-row">
+  <span class="priority-label medium">Medium</span>
+  <div class="mini-bar"><div id="mediumBar"></div></div>
+</div>
+
+<div class="priority-row">
+  <span class="priority-label low">Low</span>
+  <div class="mini-bar"><div id="lowBar"></div></div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Compact Action Bar -->
+<div class="dashboard-actions compact">
+  <button class="action-chip" onclick="openAddTaskFromDashboard()">
+    <i class="ph ph-plus"></i> Add Task
+  </button>
+
+  <button class="action-chip danger" onclick="resetAllTasksFromDashboard()">
+    <i class="ph ph-trash"></i> Reset Tasks
+  </button>
+</div>
+
+<!-- Task Lists -->
+<div class="dashboard-grid">
+  <div class="card task-card">
+    <div class="card-header">
+      <h3><i class="ph ph-clock"></i> Upcoming Deadlines</h3>
+      <span class="task-count" id="upcomingCount">0</span>
+    </div>
+    <div class="task-list" id="upcomingTasks">
+      <p>No tasks yet. Add one to get started.</p>
+    </div>
+  </div>
+
+  <div class="card task-card">
+    <div class="card-header">
+      <h3><i class="ph ph-check-circle"></i> Completed Tasks</h3>
+      <span class="task-count" id="completedCountDisplay">0</span>
+    </div>
+    <div class="task-list" id="completedTasks">
+      <p>No completed tasks yet.</p>
+    </div>
+  </div>
+</div>
+
+</section>
+</main>
+
+<!-- Dashboard-only styles -->
+<style>
+/* ---------- ACTION BUTTONS ---------- */
+.dashboard-actions.compact{
+  display:flex;
+  gap:1rem;
+  margin:1.5rem 0;
+}
+
+.action-chip{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(0,245,212,0.4);
+  color:#00F5D4;
+  padding:0.6rem 1.2rem;
+  border-radius:999px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  transition:.25s;
+}
+
+.action-chip:hover{
+  background:rgba(0,245,212,0.15);
+}
+
+.action-chip.danger{
+  border-color:rgba(255,80,80,.5);
+  color:#ff5a5a;
+}
+
+/* ---------- TASK ITEM + CUT ANIMATION ---------- */
+.task-item{
+  padding:.8rem;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.task-item:hover{
+  background:rgba(255,255,255,.04);
+}
+
+.task-name{
+  position:relative;
+  display:inline-block;
+}
+
+.task-name.cut{
+  color:rgba(255,255,255,.5);
+}
+
+.task-name.cut::after{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:100%;
+  height:2px;
+  background:#00F5D4;
+  animation:cutLine .3s ease forwards;
+}
+
+@keyframes cutLine{
+  from{width:0;}
+  to{width:100%;}
+}
+
+/* ---------- PROGRESS BAR (MAIN) ---------- */
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#00F5D4,#3A86FF);
+  transition:width .4s ease;
+}
+
+/* ---------- PRIORITY BARS ---------- */
+.priority-progress{
+  margin-top:1rem;
+}
+
+.priority-row{
+  margin-top:.6rem;
+}
+
+.mini-bar{
+  height:6px;
+  background:rgba(255,255,255,.12);
+  border-radius:6px;
+  overflow:hidden;
+  margin-top:.3rem;
+}
+
+#highBar{
+  height:100%;
+  background:linear-gradient(90deg,#FF595E,#FF2E63);
+}
+
+#mediumBar{
+  height:100%;
+  background:linear-gradient(90deg,#FFCA3A,#FFD166);
+}
+
+#lowBar{
+  height:100%;
+  background:linear-gradient(90deg,#06D6A0,#00F5D4);
+}
+
+/* ---------- FORM INPUTS (DARK THEME) ---------- */
+.task-form input,
+.task-form select{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(0,245,212,0.4);
+  color:#EAEAEA;
+  border-radius:8px;
+}
+
+.task-form input::placeholder{
+  color:rgba(255,255,255,0.5);
+}
+
+.task-form input:focus,
+.task-form select:focus{
+  outline:none;
+  border-color:#00F5D4;
+  box-shadow:0 0 0 2px rgba(0,245,212,0.2);
+}
+
+/* Dropdown options */
+.task-form select option{
+  background:#090A0F;
+  color:#EAEAEA;
+}
+
+/* Calendar icon color fix */
+input[type="date"]::-webkit-calendar-picker-indicator{
+  filter:invert(1);
+  cursor:pointer;
+}
+
+/* ---------- PRIORITY LABEL BADGES ---------- */
+.priority-label {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  width: fit-content;
+}
+
+.priority-label.high {
+  background: rgba(255, 89, 94, 0.15);
+  color: #FF595E;
+  border: 1px solid rgba(255, 89, 94, 0.4);
+}
+
+.priority-label.medium {
+  background: rgba(255, 202, 58, 0.15);
+  color: #FFCA3A;
+  border: 1px solid rgba(255, 202, 58, 0.4);
+}
+
+.priority-label.low {
+  background: rgba(6, 214, 160, 0.15);
+  color: #06D6A0;
+  border: 1px solid rgba(6, 214, 160, 0.4);
+}
+
+</style>
+<script src="/js/dashboard.js"></script>

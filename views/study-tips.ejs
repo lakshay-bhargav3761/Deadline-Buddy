@@ -1,0 +1,245 @@
+<%- include('partials/header') %>
+<%- include('partials/navbar', { page: "study-tips", currentUser: currentUser }) %>
+
+<!-- Main Content -->
+<main class="main-content">
+    <section class="section active">
+        <div class="section-header">
+            <h2><i class="ph ph-graduation-cap"></i> Study Tips & Techniques</h2>
+        </div>
+
+        <!-- Statistics -->
+       <div class="tips-stats">
+    <div class="stat-box">
+        <i class="ph ph-lightbulb"></i>
+        <span>20</span>
+        <p>Total Tips</p>
+    </div>
+</div>
+
+
+        <!-- Tips Grid -->
+<div class="tips-grid">
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Pomodoro Technique</h3>
+        <p class="tip-description">
+            Study for 25 minutes, then take a 5-minute break to stay focused.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Task Prioritization</h3>
+        <p class="tip-description">
+            Complete urgent and important tasks first to avoid last-minute stress.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Active Recall</h3>
+        <p class="tip-description">
+            Test yourself instead of rereading notes to improve memory.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Spaced Repetition</h3>
+        <p class="tip-description">
+            Revise topics at regular intervals for long-term retention.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Daily Planning</h3>
+        <p class="tip-description">
+            Plan your tasks for the next day before going to sleep.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Avoid Distractions</h3>
+        <p class="tip-description">
+            Keep your phone away while studying to improve concentration.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Break Large Tasks</h3>
+        <p class="tip-description">
+            Divide assignments into smaller tasks to reduce pressure.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Consistent Routine</h3>
+        <p class="tip-description">
+            Study at the same time daily to build discipline.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Healthy Breaks</h3>
+        <p class="tip-description">
+            Short walks and hydration help maintain energy and focus.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Clean Study Space</h3>
+        <p class="tip-description">
+            A clean and quiet environment improves concentration.
+        </p>
+    </div>
+
+    <!-- NEW 12 TIPS START HERE -->
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Feynman Technique</h3>
+        <p class="tip-description">
+            Learn better by explaining concepts in simple words.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Blurting Method</h3>
+        <p class="tip-description">
+            Write everything you remember after studying without checking notes.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Time Blocking</h3>
+        <p class="tip-description">
+            Assign fixed time slots to tasks to stay focused.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Mind Mapping</h3>
+        <p class="tip-description">
+            Visual diagrams help connect ideas and concepts.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Practice Testing</h3>
+        <p class="tip-description">
+            Use quizzes and mock tests to strengthen recall.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Teaching Others</h3>
+        <p class="tip-description">
+            Teaching a concept helps you understand it deeply.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Goal-Based Study</h3>
+        <p class="tip-description">
+            Set small achievable goals for each study session.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Limit Multitasking</h3>
+        <p class="tip-description">
+            Focus on one task at a time for better productivity.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Healthy Sleep</h3>
+        <p class="tip-description">
+            Proper sleep improves memory and concentration.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Revision Notes</h3>
+        <p class="tip-description">
+            Create short notes for quick revision before exams.
+        </p>
+    </div>
+
+    <div class="tip-card difficulty-beginner">
+        <h3 class="tip-title">Study Timer</h3>
+        <p class="tip-description">
+            Use a timer to stay accountable during study sessions.
+        </p>
+    </div>
+
+</div>
+
+
+<style>
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    color: #EAEAEA;
+    outline: none;
+}
+
+.tips-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.tip-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: 0.3s;
+}
+
+.tip-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 245, 212, 0.2);
+}
+
+.tip-card.difficulty-beginner {
+    border-left: 4px solid #4BC0C0;
+}
+
+.tip-card.difficulty-intermediate {
+    border-left: 4px solid #4BC0C0;
+}
+
+
+.tip-title {
+    color: #00F5D4;
+    margin-bottom: 0.6rem;
+}
+
+.tip-description {
+    opacity: 0.85;
+}
+</style>
+
+<%- include('partials/footer') %>
