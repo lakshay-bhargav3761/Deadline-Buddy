@@ -19,7 +19,7 @@ mongoose
   .connect(process.env.MONGO_URI || "mongodb://127.0.0.1:27017/deadline_buddy")
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log(err));
-require("./cron/reminderJob");
+//require("./cron/reminderJob");
 
 // --- SESSION ---
 app.use(

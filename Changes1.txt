@@ -1,0 +1,3 @@
+update GitHub remove notification etc
+deploy
+for mobile as well
